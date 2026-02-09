@@ -44,7 +44,9 @@ const ChatWindow: React.FC<ChatWindowProps> = ({ partner, onBack, onUpdateLastMe
   const scrollRef = useRef<HTMLDivElement>(null);
   const fileInputRef = useRef<HTMLInputElement>(null);
 
-  const ai = new GoogleGenAI({ apiKey: process.env.API_KEY });
+  // Safely initialize AI
+  const apiKey = process.env.API_KEY;
+  const ai = apiKey ? new GoogleGenAI({ apiKey }) : null;
 
   useEffect(() => {
     if (scrollRef.current) {
@@ -87,7 +89,7 @@ const ChatWindow: React.FC<ChatWindowProps> = ({ partner, onBack, onUpdateLastMe
     const generateReply = async (): Promise<string> => {
       // 尝试使用 AI
       try {
-        if (process.env.API_KEY) {
+        if (ai) {
           let prompt = `作为一个宠物主人/救助站工作人员 ${partner.name}，正在回复一个领养人的消息。`;
           if (content.image) {
             prompt += `用户刚刚发送了一张照片。请给出一个赞美照片或询问照片背景的友好、简短回复。`;
@@ -240,8 +242,8 @@ const ChatWindow: React.FC<ChatWindowProps> = ({ partner, onBack, onUpdateLastMe
                   />
                   <div className="flex flex-col gap-1">
                     <div className={`rounded-[22px] overflow-hidden text-sm font-medium shadow-sm leading-relaxed ${msg.sender === 'me'
-                        ? 'bg-primary text-white rounded-tr-none'
-                        : 'bg-white text-gray-800 rounded-tl-none border border-gray-100'
+                      ? 'bg-primary text-white rounded-tr-none'
+                      : 'bg-white text-gray-800 rounded-tl-none border border-gray-100'
                       }`}>
                       {msg.image && (
                         <img src={msg.image} className="max-w-[200px] h-auto object-cover block" alt="Sent" />
@@ -446,8 +448,8 @@ const ChatWindow: React.FC<ChatWindowProps> = ({ partner, onBack, onUpdateLastMe
                       key={reason}
                       onClick={() => setReportingReason(reason)}
                       className={`w-full p-4 rounded-2xl flex items-center justify-between border transition-all ${reportingReason === reason
-                          ? 'bg-primary/5 border-primary text-primary shadow-sm'
-                          : 'bg-gray-50 border-transparent text-gray-600 active:bg-gray-100'
+                        ? 'bg-primary/5 border-primary text-primary shadow-sm'
+                        : 'bg-gray-50 border-transparent text-gray-600 active:bg-gray-100'
                         }`}
                     >
                       <span className="text-sm font-bold">{reason}</span>
@@ -461,8 +463,8 @@ const ChatWindow: React.FC<ChatWindowProps> = ({ partner, onBack, onUpdateLastMe
                     onClick={submitReport}
                     disabled={!reportingReason || isReporting}
                     className={`h-14 rounded-2xl font-black text-sm flex items-center justify-center transition-all ${reportingReason && !isReporting
-                        ? 'bg-red-500 text-white shadow-xl shadow-red-200 active:scale-95'
-                        : 'bg-gray-100 text-gray-300 cursor-not-allowed'
+                      ? 'bg-red-500 text-white shadow-xl shadow-red-200 active:scale-95'
+                      : 'bg-gray-100 text-gray-300 cursor-not-allowed'
                       }`}
                   >
                     {isReporting ? (

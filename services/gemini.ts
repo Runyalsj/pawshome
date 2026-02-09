@@ -1,10 +1,16 @@
 
 import { GoogleGenAI } from "@google/genai";
 
-// Always initialize with named parameter and direct process.env.API_KEY reference
-const ai = new GoogleGenAI({ apiKey: process.env.API_KEY });
+// Safely initialize AI only if key is present
+const apiKey = process.env.API_KEY;
+const ai = apiKey ? new GoogleGenAI({ apiKey }) : null;
 
 export const getPetAdvice = async (userMessage: string) => {
+  if (!ai) {
+    console.warn("Gemini API Key is missing");
+    return "AI 助手暂时不可用（未配置 API Key）。";
+  }
+
   try {
     const response = await ai.models.generateContent({
       model: 'gemini-3-flash-preview',
