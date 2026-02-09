@@ -1,0 +1,9 @@
+{
+  "name": "PawsHome - 宠爱领养",
+  "description": "A comprehensive pet adoption platform featuring discovery, detailed pet profiles, adoption applications, and community messaging.",
+  "requestFramePermissions": [
+    "camera",
+    "microphone",
+    "geolocation"
+  ]
+}
